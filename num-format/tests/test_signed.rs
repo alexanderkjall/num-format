@@ -133,43 +133,45 @@ fn test_i32() {
 
 #[test]
 fn test_isize() {
+    #[cfg(target_pointer_width = "64")]let expected = ["9,223,372,036,854,775,807","9𠜱223𠜱372𠜱036𠜱854𠜱775𠜱807","92𠜱23𠜱37𠜱20𠜱36𠜱85𠜱47𠜱75𠜱807","9223372036854775807","9223372036854775807","-9,223,372,036,854,775,808","\u{200e}-\u{200e}9𠜱223𠜱372𠜱036𠜱854𠜱775𠜱808","\u{200e}-\u{200e}92𠜱23𠜱37𠜱20𠜱36𠜱85𠜱47𠜱75𠜱808","\u{200e}-\u{200e}9223372036854775808","\u{200e}-\u{200e}9223372036854775808"];
+    #[cfg(target_pointer_width = "32")]let expected = ["2,147,483,647","2𠜱147𠜱483𠜱647","2𠜱14𠜱74𠜱83𠜱647","2147483647","2147483647","-2,147,483,648","\u{200e}-\u{200e}2𠜱147𠜱483𠜱648","\u{200e}-\u{200e}2𠜱14𠜱74𠜱83𠜱648","\u{200e}-\u{200e}2147483648","\u{200e}-\u{200e}2147483648"];
     let test_cases: &[(&str, isize, &CustomFormat)] = &[
         ("0", 0, &POLICIES[0]),
         ("0", 0, &POLICIES[1]),
         ("0", 0, &POLICIES[2]),
         ("0", 0, &POLICIES[3]),
         ("0", 0, &POLICIES[4]),
-        ("9,223,372,036,854,775,807", std::isize::MAX, &POLICIES[0]),
+        (expected[0], std::isize::MAX, &POLICIES[0]),
         (
-            "9𠜱223𠜱372𠜱036𠜱854𠜱775𠜱807",
+            expected[1],
             std::isize::MAX,
             &POLICIES[1],
         ),
         (
-            "92𠜱23𠜱37𠜱20𠜱36𠜱85𠜱47𠜱75𠜱807",
+            expected[2],
             std::isize::MAX,
             &POLICIES[2],
         ),
-        ("9223372036854775807", std::isize::MAX, &POLICIES[3]),
-        ("9223372036854775807", std::isize::MAX, &POLICIES[4]),
-        ("-9,223,372,036,854,775,808", std::isize::MIN, &POLICIES[0]),
+        (expected[3], std::isize::MAX, &POLICIES[3]),
+        (expected[4], std::isize::MAX, &POLICIES[4]),
+        (expected[5], std::isize::MIN, &POLICIES[0]),
         (
-            "\u{200e}-\u{200e}9𠜱223𠜱372𠜱036𠜱854𠜱775𠜱808",
+            expected[6],
             std::isize::MIN,
             &POLICIES[1],
         ),
         (
-            "\u{200e}-\u{200e}92𠜱23𠜱37𠜱20𠜱36𠜱85𠜱47𠜱75𠜱808",
+            expected[7],
             std::isize::MIN,
             &POLICIES[2],
         ),
         (
-            "\u{200e}-\u{200e}9223372036854775808",
+            expected[8],
             std::isize::MIN,
             &POLICIES[3],
         ),
         (
-            "\u{200e}-\u{200e}9223372036854775808",
+            expected[9],
             std::isize::MIN,
             &POLICIES[4],
         ),

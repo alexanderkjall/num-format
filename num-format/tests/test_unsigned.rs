@@ -110,25 +110,27 @@ fn test_u32() {
 
 #[test]
 fn test_usize() {
+    #[cfg(target_pointer_width = "64")]let expected = ["18,446,744,073,709,551,615","18𠜱446𠜱744𠜱073𠜱709𠜱551𠜱615","1𠜱84𠜱46𠜱74𠜱40𠜱73𠜱70𠜱95𠜱51𠜱615","18446744073709551615","18446744073709551615"];
+    #[cfg(target_pointer_width = "32")]let expected = ["4,294,967,295","4𠜱294𠜱967𠜱295","4𠜱29𠜱49𠜱67𠜱295","4294967295","4294967295"];
     let test_cases: &[(&str, usize, &CustomFormat)] = &[
         ("0", 0, &POLICIES[0]),
         ("0", 0, &POLICIES[1]),
         ("0", 0, &POLICIES[2]),
         ("0", 0, &POLICIES[3]),
         ("0", 0, &POLICIES[4]),
-        ("18,446,744,073,709,551,615", std::usize::MAX, &POLICIES[0]),
+        (expected[0], std::usize::MAX, &POLICIES[0]),
         (
-            "18𠜱446𠜱744𠜱073𠜱709𠜱551𠜱615",
+            expected[1],
             std::usize::MAX,
             &POLICIES[1],
         ),
         (
-            "1𠜱84𠜱46𠜱74𠜱40𠜱73𠜱70𠜱95𠜱51𠜱615",
+            expected[2],
             std::usize::MAX,
             &POLICIES[2],
         ),
-        ("18446744073709551615", std::usize::MAX, &POLICIES[3]),
-        ("18446744073709551615", std::usize::MAX, &POLICIES[4]),
+        (expected[3], std::usize::MAX, &POLICIES[3]),
+        (expected[4], std::usize::MAX, &POLICIES[4]),
     ];
 
     for (expected, input, format) in test_cases {

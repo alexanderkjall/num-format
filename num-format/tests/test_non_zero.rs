@@ -152,6 +152,8 @@ fn test_non_zero_u32() {
 
 #[test]
 fn test_non_zero_usize() {
+    #[cfg(target_pointer_width = "64")]let expected = ["18,446,744,073,709,551,615","18𠜱446𠜱744𠜱073𠜱709𠜱551𠜱615","1𠜱84𠜱46𠜱74𠜱40𠜱73𠜱70𠜱95𠜱51𠜱615","18446744073709551615","18446744073709551615"];
+    #[cfg(target_pointer_width = "32")]let expected = ["4,294,967,295","4𠜱294𠜱967𠜱295","4𠜱29𠜱49𠜱67𠜱295","4294967295","4294967295"];
     let test_cases: &[(&str, NonZeroUsize, &CustomFormat)] = &[
         ("1", NonZeroUsize::new(1).unwrap(), &POLICIES[0]),
         ("1", NonZeroUsize::new(1).unwrap(), &POLICIES[1]),
@@ -159,27 +161,27 @@ fn test_non_zero_usize() {
         ("1", NonZeroUsize::new(1).unwrap(), &POLICIES[3]),
         ("1", NonZeroUsize::new(1).unwrap(), &POLICIES[4]),
         (
-            "18,446,744,073,709,551,615",
+            expected[0],
             NonZeroUsize::new(std::usize::MAX).unwrap(),
             &POLICIES[0],
         ),
         (
-            "18𠜱446𠜱744𠜱073𠜱709𠜱551𠜱615",
+            expected[1],
             NonZeroUsize::new(std::usize::MAX).unwrap(),
             &POLICIES[1],
         ),
         (
-            "1𠜱84𠜱46𠜱74𠜱40𠜱73𠜱70𠜱95𠜱51𠜱615",
+            expected[2],
             NonZeroUsize::new(std::usize::MAX).unwrap(),
             &POLICIES[2],
         ),
         (
-            "18446744073709551615",
+            expected[3],
             NonZeroUsize::new(std::usize::MAX).unwrap(),
             &POLICIES[3],
         ),
         (
-            "18446744073709551615",
+            expected[4],
             NonZeroUsize::new(std::usize::MAX).unwrap(),
             &POLICIES[4],
         ),
